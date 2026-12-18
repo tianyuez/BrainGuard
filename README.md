@@ -1,3 +1,7 @@
+<div align="right">
+  <a href="README_EN.md"><img src="https://img.shields.io/badge/English-Read%20in%20English-2563EB?style=for-the-badge" alt="Read in English"></a>
+</div>
+
 <div align="center">
   <img src="assets/banner.svg" alt="BrainGuard — 把短视频和短剧，挡在注意力之外" width="100%">
   <h1>BrainGuard</h1>
@@ -175,8 +179,6 @@ BrainGuard 追求的就是“不让你在冲动时改设置”，所以 **App �
 
 ### 修改步骤
 
-**修改步骤：**
-
 1. 编辑 `rules2.json5`（或在本地改好 `rules/gkd-rules.json5` 后同步过去）：
    - **去掉某个 App**：删除 `apps` 数组里对应的整个 `{ id: '...', name: '...', groups: [...] }` 对象。
    - **去掉某条规则**：删除该 `group`，或 `group.rules` 里对应的 `rule`。
@@ -260,7 +262,8 @@ BrainGuard 追求的就是“不让你在冲动时改设置”，所以 **App �
 
 ```text
 BrainGuard/
-├─ README.md                本文件
+├─ README.md                本文件（简体中文）
+├─ README_EN.md             English README
 ├─ LICENSE                  GPL-3.0 许可证全文
 ├─ NOTICE                   上游 GKD 归属与修改声明
 ├─ assets/
