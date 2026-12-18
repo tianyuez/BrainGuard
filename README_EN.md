@@ -3,7 +3,7 @@
 </div>
 
 <div align="center">
-  <img src="assets/banner.svg" alt="BrainGuard — keep short videos and micro-dramas out of your attention" width="100%">
+  <img src="assets/banner-en.svg" alt="BrainGuard — keep short videos and micro-dramas out of your attention" width="100%">
   <h1>BrainGuard</h1>
   <p><strong>A minimalist, uninstall-resistant short-video / micro-drama feed blocker for Android</strong></p>
   <p>
@@ -80,7 +80,7 @@ Other features:
 
 ## How it works (transparent by design)
 
-![How BrainGuard works](assets/how-it-works.svg)
+![How BrainGuard works](assets/how-it-works-en.svg)
 
 BrainGuard only does two things: **use shell privileges to obtain Device Owner and lock itself in**, and **use the accessibility service to press Back automatically when it sees a short-video feed**.
 
@@ -269,8 +269,10 @@ BrainGuard/
 ├─ LICENSE                  Full GPL-3.0 license text
 ├─ NOTICE                   Upstream GKD attribution and modification notice
 ├─ assets/
-│  ├─ banner.svg            README banner
-│  └─ how-it-works.svg      How-it-works diagram
+│  ├─ banner.svg            Chinese README banner
+│  ├─ banner-en.svg         English README banner
+│  ├─ how-it-works.svg      Chinese how-it-works diagram
+│  └─ how-it-works-en.svg   English how-it-works diagram
 ├─ apk/
 │  ├─ BrainGuard.apk        Built APK (v1.0.3 / versionCode 5)
 │  └─ SHA256.txt            Version and hashes

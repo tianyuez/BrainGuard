@@ -267,8 +267,10 @@ BrainGuard/
 ├─ LICENSE                  GPL-3.0 许可证全文
 ├─ NOTICE                   上游 GKD 归属与修改声明
 ├─ assets/
-│  ├─ banner.svg            README 横幅
-│  └─ how-it-works.svg      原理示意图
+│  ├─ banner.svg            README 横幅（中文）
+│  ├─ banner-en.svg         English README banner
+│  ├─ how-it-works.svg      原理示意图（中文）
+│  └─ how-it-works-en.svg   How-it-works diagram (English)
 ├─ apk/
 │  ├─ BrainGuard.apk        构建好的安装包（v1.0.3 / versionCode 5）
 │  └─ SHA256.txt            版本与哈希
