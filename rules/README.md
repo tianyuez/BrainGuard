@@ -6,21 +6,33 @@
 https://github.com/tianyuez/BrainGuard
 ```
 
-规则订阅仓库：
+## 规则存在哪里
+
+规则本体存放在 GitHub 规则仓库（`main` 分支）：
 
 ```
 https://github.com/tianyuez/gkd-rules
 ```
 
-App 内置订阅地址（硬编码，App 内不可编辑）：
+App 不直接访问 GitHub，而是通过 **jsDelivr CDN** 拉取规则——国内可以直接访问：
 
 ```
 https://cdn.jsdelivr.net/gh/tianyuez/gkd-rules@main/rules2.json5
 ```
 
-本目录的 `gkd-rules.json5` 是当前规则备份（v23，id `2026121101`），
-与规则仓库中的 `rules2.json5` 保持一致。`rules.json5` / `gkd-rules.json5`
-是规则仓库保留的兼容文件名，内容同步为同一份规则。
+实测 jsDelivr 各节点均可返回 HTTP 200（约 0.4~1.8 秒），备用域名：
+
+```
+https://fastly.jsdelivr.net/gh/tianyuez/gkd-rules@main/rules2.json5
+https://gcore.jsdelivr.net/gh/tianyuez/gkd-rules@main/rules2.json5
+https://testingcf.jsdelivr.net/gh/tianyuez/gkd-rules@main/rules2.json5
+```
+
+- **App 内置订阅地址**（硬编码在 `HardcodedSubscription.kt`，App 内不可编辑）：上面的 `cdn.jsdelivr.net` 地址
+- **本目录的 `gkd-rules.json5`**：当前规则的本地备份（v23，id `2026121101`）
+- **规则仓库里的文件**：`rules2.json5`（App 实际拉取）、`gkd-rules.json5`、`rules.json5` 三份保持同步，内容与本目录备份一致
+
+> 国内用不了 GitHub 不影响已安装的 App 更新规则：App 只请求 jsDelivr，不请求 github.com。但如果你要**修改规则**，仍需要能访问 GitHub 规则仓库（或让能访问的人代推，或自行编译 APK 指向你自己的规则地址）。
 
 ## 调整屏蔽范围
 

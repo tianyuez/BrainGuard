@@ -158,11 +158,20 @@ Device Owner（设备所有者，简称 DO）本来是 Android 给企业 MDM、�
 
 ## 如何调整屏蔽范围（配置文件）
 
-BrainGuard 追求的就是“不让你在冲动时改设置”，所以 **App 里没有任何修改入口**：没有设置页、没有订阅编辑、没有 App 列表，写死订阅不能删除也不能关闭，用户规则覆盖会被忽略。要调整只能改配置文件：
+BrainGuard 追求的就是“不让你在冲动时改设置”，所以 **App 里没有任何修改入口**：没有设置页、没有订阅编辑、没有 App 列表，写死订阅不能删除也不能关闭，用户规则覆盖会被忽略。要调整只能改配置文件。
 
-- **本地备份文件**：[`rules/gkd-rules.json5`](rules/gkd-rules.json5)（改这里需要重新打包才生效，或同步到订阅仓库）
-- **App 实际拉取的在线订阅**：`https://cdn.jsdelivr.net/gh/tianyuez/gkd-rules@main/rules2.json5`
-  （仓库：[tianyuez/gkd-rules](https://github.com/tianyuez/gkd-rules)，`rules2.json5` 与 `rules/gkd-rules.json5` 保持一致）
+### 规则存在哪里？
+
+| 位置 | 地址 | 说明 |
+|---|---|---|
+| 在线规则源（App 实际拉取） | GitHub 仓库 [tianyuez/gkd-rules](https://github.com/tianyuez/gkd-rules) 的 `main` 分支 | 规则仓库，存放 `rules2.json5`（以及同内容的 `rules.json5`、`gkd-rules.json5`） |
+| **国内可用的 CDN 订阅地址** | `https://cdn.jsdelivr.net/gh/tianyuez/gkd-rules@main/rules2.json5` | **App 内置订阅指向这里**；走 jsDelivr CDN，国内无需访问 GitHub |
+| 本仓库规则备份 | [`rules/gkd-rules.json5`](rules/gkd-rules.json5) | 当前 v23，与在线 `rules2.json5` 同步；只改这里不会自动影响 App，需要同步推到规则仓库才会生效 |
+| 源码里的硬编码地址 | `source/gkd-app/src/commonMain/kotlin/li/gkd/app/subscription/HardcodedSubscription.kt` | 固定为上面的 jsDelivr `@main` 地址 |
+
+> **国内网络说明**：GitHub 网页和 Releases 在国内经常打不开，但 **App 更新规则不访问 github.com**，而是直接访问 jsDelivr CDN。已实测 `cdn.jsdelivr.net`、`fastly.jsdelivr.net`、`gcore.jsdelivr.net`、`testingcf.jsdelivr.net` 四个 jsDelivr 节点均可正常返回规则文件（HTTP 200，约 0.4~1.8 秒）；App 默认使用 `cdn.jsdelivr.net`，如果个别地区偶尔缓慢，可自行测试其他节点。**APK 下载目前走 GitHub Releases**，国内如果打不开，需要自备网络加速，或自行编译源码（见[自己编译](#自己编译)）。
+
+### 修改步骤
 
 **修改步骤：**
 
@@ -182,6 +191,8 @@ BrainGuard 追求的就是“不让你在冲动时改设置”，所以 **App �
 ## 📥 安装与快速开始
 
 **下载：** [GitHub Releases](https://github.com/tianyuez/BrainGuard/releases/latest)（`BrainGuard.apk`），或直接使用仓库里的 [`apk/BrainGuard.apk`](apk/BrainGuard.apk)。
+
+> **国内网络提示**：GitHub 在国内可能无法直连，导致打不开本页面或下载不了 APK；但装好之后**规则订阅走 jsDelivr CDN，不依赖 GitHub，可以正常自动更新**（详见[规则存在哪里](#规则存在哪里)）。如果下载不了 APK，可以尝试 GitHub 加速方式，或 clone 源码自行编译。
 
 | 项目 | 值 |
 |---|---|
