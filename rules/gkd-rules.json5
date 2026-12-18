@@ -1,0 +1,481 @@
+{
+  id: 2026121101,
+  name: '本地-短视频信息流拦截',
+  version: 23,
+  author: 'local',
+  apps: [
+    {
+      id: 'com.tencent.mm',
+      name: '微信',
+      groups: [
+        {
+          key: 1,
+          name: '视频号-进入即返回',
+          desc: '检测到视频号页面时自动按返回',
+          activityIds: 'com.tencent.mm.plugin.finder',
+          rules: [
+            {
+              key: 1,
+              matches: '*',
+              action: 'back',
+              actionMaximum: 1,
+              resetMatch: 'activity',
+            },
+          ],
+        },
+        {
+          key: 2,
+          name: '视频号-关注/朋友/热门（另一种模式）',
+          desc: '顶部同时出现关注、朋友、热门时自动返回',
+          rules: [
+            {
+              key: 1,
+              matches: [
+                '[text="关注"]',
+                '[text="朋友"]',
+                '[text="热门"]',
+              ],
+              action: 'back',
+              actionMaximum: 1,
+              resetMatch: 'match',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.ugc.aweme',
+      name: '抖音',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.ss.android.ugc.aweme',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.ugc.aweme.lite',
+      name: '抖音极速版',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.ss.android.ugc.aweme',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.ugc.live',
+      name: '抖音火山版',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.ss.android.ugc.live',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.smile.gifmaker',
+      name: '快手',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.yxcorp.gifshow',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.kuaishou.nebula',
+      name: '快手极速版',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.yxcorp.gifshow',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.xingin.xhs',
+      name: '小红书',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.xingin.xhs',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tv.danmaku.bili',
+      name: '哔哩哔哩',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'tv.danmaku.bili',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.sina.weibo',
+      name: '微博',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.sina.weibo',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.zhihu.android',
+      name: '知乎',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.zhihu.android',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.article.news',
+      name: '今日头条',
+      groups: [
+        {
+          key: 1,
+          name: '视频页-自动返回',
+          activityIds: 'com.ss.android.article.news',
+          rules: [
+            { key: 1, matches: '[desc="全屏观看"]', action: 'back' },
+            { key: 2, matches: '[text="全屏观看"]', action: 'back' },
+            { key: 3, matches: '[text*="短剧"][top<300]', action: 'back' },
+            { key: 4, matches: '[text="放映厅"][top<300]', action: 'back' },
+            { key: 5, matches: ['[text="关注"][top<300]', '[text="推荐"][top<300]'], action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.article.lite',
+      name: '今日头条极速版',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.ss.android.article.lite',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.article.video',
+      name: '西瓜视频',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.ss.android.article.video',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.phoenix.read',
+      name: '红果免费短剧',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.phoenix.read',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.tencent.weishi',
+      name: '腾讯微视',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.tencent.weishi',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.baidu.haokan',
+      name: '好看视频',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.baidu.haokan',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.baidu.minivideo',
+      name: '全民小视频',
+      groups: [
+        {
+          key: 1,
+          name: '进入即返回',
+          activityIds: 'com.baidu.minivideo',
+          rules: [
+            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.eg.android.AlipayGphone',
+      name: '支付宝',
+      groups: [
+        {
+          key: 1,
+          name: '视频页-自动返回',
+          desc: '检测到顶部短剧视频标签时返回，不影响扫码付款',
+          activityIds: 'com.eg.android.AlipayGphone.AlipayLogin',
+          rules: [
+            { key: 1, matches: '[text="短剧"][top<300]', action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.taobao.taobao',
+      name: '淘宝',
+      groups: [
+        {
+          key: 1,
+          name: '视频页-自动返回',
+          desc: '检测到逛逛/视频页标题时返回，不影响商品页',
+          rules: [
+            { key: 1, matches: '[text="逛逛"][top<300]', action: 'back' },
+            { key: 2, matches: '[text="淘宝视频"][top<300]', action: 'back' },
+            { key: 3, matches: '[text="FM"][top<300]', action: 'back' },
+            { key: 4, matches: '[text="短剧"][top<300]', action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.xunmeng.pinduoduo',
+      name: '拼多多',
+      groups: [
+        {
+          key: 1,
+          name: '多多视频-自动返回',
+          activityIds: 'com.xunmeng.pinduoduo.activity.NewPageActivity',
+          rules: [
+            { key: 1, matches: '[text="多多视频"]', action: 'back' },
+            { key: 2, matches: '[text="立即观看"]', action: 'back' },
+            { key: 3, matches: '[text*="聊点什么"]', action: 'back' },
+            { key: 4, matches: '[text="热门直播"]', action: 'back' },
+          ],
+        },
+        {
+          key: 2,
+          name: '直播页-自动返回',
+          desc: '拼多多直播间出现“点我领券”时自动返回',
+          rules: [
+            { key: 1, matches: '[text="点我领券"]', action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.jingdong.app.mall',
+      name: '京东',
+      groups: [
+        {
+          key: 1,
+          name: '视频页-自动返回',
+          desc: '检测到京东视频/逛页面标题时返回，不影响商品页',
+          rules: [
+            { key: 1, matches: '[text="京东视频"][top<300]', action: 'back' },
+            { key: 2, matches: '[text="逛"][top<300]', action: 'back' },
+            { key: 3, matches: '[text="短剧"][top<300]', action: 'back' },
+            { key: 4, matches: '[text="小说"][top<300]', action: 'back' },
+            { key: 5, matches: '[text="视频"][top<300]', action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.sankuai.meituan',
+      name: '美团',
+      groups: [
+        {
+          key: 1,
+          name: '视频/短剧页-自动返回',
+          desc: '检测到美团视频/短剧播放页时返回，不影响点餐',
+          rules: [
+            { key: 1, matches: '[text="全屏观看"]', action: 'back' },
+            { key: 2, matches: '[text*="点击观看完整漫剧"]', action: 'back' },
+            { key: 3, matches: '[text="短剧"][top<300]', action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.android.packageinstaller',
+      name: '系统安装器',
+      groups: [
+        {
+          key: 1,
+          name: '取消卸载确认',
+          desc: '在系统卸载确认框点取消，防止 BrainGuard 被卸载',
+          activityIds: 'com.android.packageinstaller.UninstallerActivity',
+          rules: [
+            { key: 1, matches: ['[text*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="com.brainguard.app"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="com.brainguard.app"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 5, matches: ['[desc*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 6, matches: ['[desc*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.google.android.packageinstaller',
+      name: '系统安装器 (Google)',
+      groups: [
+        {
+          key: 1,
+          name: '取消卸载确认',
+          activityIds: 'com.google.android.packageinstaller.UninstallerActivity',
+          rules: [
+            { key: 1, matches: ['[text*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="com.brainguard.app"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="com.brainguard.app"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 5, matches: ['[desc*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 6, matches: ['[desc*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.android.settings',
+      name: '设置',
+      groups: [
+        {
+          key: 1,
+          name: '阻止 BrainGuard 卸载入口',
+          desc: '打开 BrainGuard 应用信息页就返回，到不了卸载按钮',
+          activityIds: 'com.android.settings.applications.InstalledAppDetails',
+          rules: [
+            { key: 3, matches: '[text*="BrainGuard"]', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: ['[text="BrainGuard"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text="BrainGuard"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+        {
+          key: 2,
+          name: '应用管理-出现 BrainGuard 就返回',
+          desc: '在“应用管理”列表看到 BrainGuard 就返回',
+          activityIds: 'com.vivo.settings.VivoSubSettings',
+          rules: [
+            { key: 1, matches: ['[text="应用管理"]', '[text*="BrainGuard"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.bbk.launcher2',
+      name: 'vivo 桌面',
+      groups: [
+        {
+          key: 1,
+          name: '长按 BrainGuard-拦截卸载',
+          desc: '长按 BrainGuard 图标出现卸载菜单时返回',
+          activityIds: 'com.bbk.launcher2.Launcher',
+          rules: [
+            { key: 1, matches: ['[text*="BrainGuard"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="BrainGuard"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.vivo.browser',
+      name: 'vivo 浏览器',
+      groups: [
+        {
+          key: 1,
+          name: '小视频顶栏',
+          desc: '顶栏出现推荐/小视频/视频/关注中任意两个时返回',
+          rules: [
+            { key: 1, matches: ['[text="推荐"]', '[text="小视频"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 2, matches: ['[text="推荐"]', '[text="视频"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 3, matches: ['[text="推荐"]', '[text="关注"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 4, matches: ['[text="小视频"]', '[text="关注"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 5, matches: ['[text="视频"]', '[text="关注"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+          ],
+        },
+      ],
+    },
+  ],
+  globalGroups: [
+    {
+      key: 1,
+      name: '全应用-视频页自动返回',
+      desc: '匹配常见视频/短剧/竖屏信息流标志，命中后返回；可能误伤其他 App，可在规则配置文件中移除或调整',
+      matchAnyApp: true,
+      rules: [
+        { key: 1, matches: '[text="全屏观看"]', action: 'back' },
+        { key: 2, matches: '[text*="点击观看完整漫剧"]', action: 'back' },
+        { key: 3, matches: ['[text="关注"][top<300]', '[text="推荐"][top<300]'], action: 'back' },
+        { key: 4, matches: ['[text="推荐"][top<300]', '[text="直播"][top<300]'], action: 'back' },
+      ],
+    },
+  ],
+}

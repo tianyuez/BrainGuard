@@ -1,0 +1,23 @@
+# signing keys & local secrets (never commit)
+signing/
+*.keystore
+*.jks
+keystore.properties
+source/local.properties
+
+# gradle / IDE / build outputs
+.gradle/
+.idea/
+.vscode/
+.kotlin/
+**/build/
+**/.cxx/
+**/node_modules/
+source/*/dist/
+*.cache
+*.hprof
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db

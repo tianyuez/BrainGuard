@@ -1,0 +1,45 @@
+BrainGuard
+==========
+
+BrainGuard is a minimalist short-video / micro-drama feed blocker for Android.
+
+Upstream attribution
+--------------------
+
+This project is based on GKD 1.13.2 (https://github.com/gkd-kit/gkd),
+which is licensed under the GNU General Public License v3.0 (GPL-3.0).
+BrainGuard is an unofficial minimalist custom branch of GKD and is not
+affiliated with or endorsed by the GKD project.
+
+Modifications (modified date: 2026-12-18)
+-----------------------------------------
+
+- Rebranded application name, icon, splash screen, accessibility labels,
+  package name (`com.brainguard.app`) and release signing key.
+- Replaced the full GKD UI with a minimal two-button screen
+  ("Simple blocking" / "DO blocking").
+- Added Device Owner acquisition flow (wireless ADB pairing / Shizuku /
+  Dhizuku / privilege service) with uninstall blocking, force-stop
+  prevention and accessibility lock.
+- Locked subscription to a fixed jsDelivr URL and ignored user rule
+  overrides.
+- Added keep-alive helpers (battery whitelist, standby bucket, background
+  appops, 1px overlay, health monitor).
+
+License
+-------
+
+BrainGuard is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+BrainGuard is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+
+The full license text is available in the `LICENSE` file at the repository
+root (and in `source/LICENSE`).
